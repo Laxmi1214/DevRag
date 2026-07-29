@@ -1,0 +1,123 @@
+{
+  "source_type": "pdf",
+  "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+  "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+  "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+  "metadata": {
+    "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+    "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+    "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+    "upload_id": "84e2b92b37d242da96fc566597e25fd8"
+  },
+  "chunk_count": 7,
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "created_at": "2026-07-29T07:08:01.006488+00:00",
+  "chunks": [
+    {
+      "id": "pdf-78f48feee5414a6daec15c75ac321570",
+      "chunk_index": 0,
+      "text": "LAKSHMI PRIYA A \narasupriya044@gmail.com  |  +91 94884 16566  |  github.com/Laxmi1214  |  \nlinkedin.com/in/lakshmi-priya1214 \n \nPROFESSIONAL SUMMARY \n \nComputer \nScience \nEngineering \ngraduate \nwith hands-on experience in Prompt \nEngineering, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), \nGenerative AI, Conversational AI, and AI-powered application development. Skilled in \ndesigning, optimizing, and evaluating prompts, integrating LLM APIs, implementing \nsemantic search, vector embeddings, and context-aware retrieval pipelines using Python, \nLangChain, ChromaDB, Gemini API, and Groq API. Experienced in developing scalable \nRESTful APIs and full-stack applications using React.js, Node.js, Express.js, and \nMongoDB. Passionate about building intelligent AI assistants, chatbot solutions, and \nautomation workflows that deliver accurate, reliable, and user-centric experiences \nthrough modern software engineering and AI technologies. \n \nEDUCATION",
+      "character_count": 975,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-e564eab15a89446993e63d4d2a197117",
+      "chunk_index": 1,
+      "text": "through modern software engineering and AI technologies. \n \nEDUCATION \n \nB.E. Computer Science & Engineering (Anna University) 2022 - 2026     CGPA: 8.3 / 10.0 \n \nTECHNICAL SKILLS \n \nProgramming Languages: Python, Java, JavaScript \nAI & Prompt Engineering: Prompt Engineering, Large Language Models (LLMs), \nGenerative AI, AI Agents, Conversational AI, Prompt Design, Prompt Optimization, \nPrompt Evaluation, Prompt Chaining, Zero-shot Prompting, Few-shot Prompting, System \nPrompting, Context Engineering, Retrieval-Augmented Generation (RAG), Semantic \nSearch, Vector Embeddings, Document Chunking \nAI Frameworks & Libraries: LangChain, Hugging Face Transformers, TensorFlow, \nPyTorch, Scikit-learn, NumPy, Pandas \nAI Technologies: Gemini API, Groq API, ChromaDB (Vector Database), LLM API \nIntegration, AI Workflow Automation, Intelligent Document Retrieval \nWeb & Backend Development: React.js, Node.js, Express.js, RESTful APIs, HTML5, \nCSS3, Socket.IO \nDatabases: MongoDB, MySQL",
+      "character_count": 984,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-b74d706393324b498770f910a8447e4b",
+      "chunk_index": 2,
+      "text": "Web & Backend Development: React.js, Node.js, Express.js, RESTful APIs, HTML5, \nCSS3, Socket.IO \nDatabases: MongoDB, MySQL \nSoftware Engineering: Object-Oriented Programming (OOP), Data Structures & \nAlgorithms (DSA), API Integration, Version Control, Agile Methodology, CI/CD \nTools & Platforms: Git, GitHub, Postman, VS Code, Automation Anywhere \n \nINTERNSHIP EXPERIENCE \n \nMERN Stack Intern | EY Global Delivery Services \u2013 AICTE Edunet Foundation     \nFeb 2025 - Mar 2025 \n\u2022\u200b Developed a full-stack web application using the MERN stack (MongoDB, Express.js, \nReact.js, Node.js), integrating RESTful APIs and responsive, component-based user \ninterfaces. \n\u2022\u200bCollaborated using Git and GitHub in an Agile development environment, delivering \nassigned features while following software engineering best practices.",
+      "character_count": 813,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-10e281de5e9646b2be132a7386d31dd3",
+      "chunk_index": 3,
+      "text": "PROJECTS \nDEVRAG | AI-Powered Developer Assistant\u200b\nPython \u00b7 LangChain \u00b7 Gemini API \u00b7 ChromaDB \u00b7 Prompt Engineering \u00b7 RAG \u00b7 REST APIs  \n\u25cf\u200b\nDeveloped an AI-powered developer assistant using Python, LangChain, Gemini \nAPI, and ChromaDB, enabling context-aware question answering from technical \ndocumentation, \nPDFs, \nand \nweb \nresources \nthrough \nRetrieval-Augmented \nGeneration (RAG). \n\u25cf\u200b\nEngineered and optimized system prompts, prompt templates, and context-aware \nprompt workflows for Large Language Models (LLMs), improving response \nrelevance, contextual understanding, and reducing hallucinations. \n\u25cf\u200b\nImplemented \nsemantic \nsearch, \nvector \nembeddings, \ndocument \nchunking, \nmetadata filtering, and vector-based retrieval to enhance knowledge retrieval \naccuracy and support intelligent conversational AI interactions. \n\u25cf\u200b\nIntegrated LLM APIs with scalable RESTful APIs and retrieval pipelines to build an \nintelligent document question-answering system, delivering reliable AI-powered",
+      "character_count": 991,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 2,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-05d6d9ce8b4441348f2ef5d7eb7b9449",
+      "chunk_index": 4,
+      "text": "intelligent document question-answering system, delivering reliable AI-powered \nassistance and efficient technical knowledge retrieval. \nDRESSCRUSH | AI-Powered Fashion Recommendation Platform\u200b\nReact.js \u00b7 Node.js \u00b7 Prompt Engineering \u00b7 Generative AI \u00b7 Groq API \u00b7 LLMs \u00b7 RESTful APIs  \n\u25cf\u200b\nDeveloped a full-stack AI-powered fashion recommendation platform using \nReact.js, Node.js, and Groq API, delivering personalized outfit recommendations \nbased on user preferences, uploaded images, fashion categories, and occasions. \n\u25cf\u200b\nDesigned and optimized system prompts, prompt templates, and context-aware \nprompt engineering workflows for Large Language Models (LLMs) to generate \naccurate, relevant, and personalized AI-driven fashion recommendations. \n\u25cf\u200b\nIntegrated Generative AI, LLM APIs, and RESTful APIs with backend services to \nbuild an intelligent recommendation engine supporting context-aware reasoning, \nstructured input processing, and dynamic AI responses. \n\u25cf\u200b",
+      "character_count": 969,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 2,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-222000596ff540719390f1ad4192ad09",
+      "chunk_index": 5,
+      "text": "build an intelligent recommendation engine supporting context-aware reasoning, \nstructured input processing, and dynamic AI responses. \n\u25cf\u200b\nBuilt a responsive and scalable user interface using React.js and Tailwind CSS, \nintegrated backend services with Node.js, and optimized application performance, \nachieving 91 Performance, 93 Accessibility, and 100 Best Practices in Lighthouse. \nHOTSPOT | Real-Time Location-Based Anonymous Chat Platform\u200b\nMERN Stack \u00b7 React.js \u00b7 Node.js \u00b7 Express.js \u00b7 MongoDB \u00b7 Socket.IO \u00b7 RESTful APIs \u00b7 Google OAuth  \n\u25cf\u200b\nDeveloped a scalable real-time chat application using the MERN Stack and \nSocket.IO, enabling low-latency, bidirectional communication and concurrent \nmulti-user messaging through event-driven architecture. \n\u25cf\u200b\nDesigned and implemented RESTful APIs for user authentication, session \nmanagement, geolocation-based room allocation, and real-time messaging, \nensuring secure and efficient frontend\u2013backend communication. \n\u25cf\u200b",
+      "character_count": 968,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 2,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    },
+    {
+      "id": "pdf-7666513a99dc4379a610fbaf19b03725",
+      "chunk_index": 6,
+      "text": "management, geolocation-based room allocation, and real-time messaging, \nensuring secure and efficient frontend\u2013backend communication. \n\u25cf\u200b\nIntegrated Google OAuth 2.0 authentication and Geolocation APIs to provide \nsecure user authentication, location-aware matching, and dynamic chat room \nassignment based on user proximity. \n\u25cf\u200b\nBuilt a responsive frontend using React.js and developed scalable backend \nservices with Node.js, Express.js, and MongoDB, applying API Integration, \nmodular architecture, and software engineering best practices to deliver reliable \napplication performance. \nCERTIFICATIONS \n \n-\u200b\nOracle Cloud Infrastructure 2025 Certified AI Foundation Associate - Oracle \n-\u200b\nPython - HCL Guvi \n-\u200b\nMERN Stack Web Development - Udemy",
+      "character_count": 747,
+      "metadata": {
+        "filename": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "stored_filename": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf",
+        "source_name": "LAKSHMI-PRIYA-A-Resume-AI.pdf",
+        "upload_id": "84e2b92b37d242da96fc566597e25fd8",
+        "page_number": 2,
+        "source_type": "pdf",
+        "source_id": "LAKSHMI-PRIYA-A-Resume-AI-60abde2c643e4101aaad6e141356f7ef.pdf"
+      }
+    }
+  ]
+}
