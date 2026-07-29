@@ -31,4 +31,5 @@ ENV UPLOAD_DIR=/app/data/uploads \
 
 EXPOSE 7860
 
-CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
+# Render injects $PORT at runtime; falls back to 7860 for Hugging Face Spaces / local docker run
+CMD python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}
