@@ -1,5 +1,5 @@
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +16,7 @@ def set_active_source(source: dict[str, Any]) -> dict[str, Any]:
         "filename": source.get("filename"),
         "url": source.get("url"),
         "chunk_filename": source.get("chunk_filename"),
-        "activated_at": datetime.now(UTC).isoformat(),
+        "activated_at": datetime.now(timezone.utc).isoformat(),
     }
 
     state_path = get_active_source_state_path()

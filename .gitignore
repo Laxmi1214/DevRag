@@ -5,15 +5,18 @@ frontend/.vite/
 
 # Backend
 backend/.venv/
-backend/uploads/
-!backend/uploads/
+backend/uploads/*
 !backend/uploads/pdfs/
+backend/uploads/pdfs/*
 !backend/uploads/pdfs/.gitkeep
 !backend/uploads/images/
+backend/uploads/images/*
 !backend/uploads/images/.gitkeep
 !backend/uploads/urls/
+backend/uploads/urls/*
 !backend/uploads/urls/.gitkeep
 !backend/uploads/chunks/
+backend/uploads/chunks/*
 !backend/uploads/chunks/.gitkeep
 backend/vectorstore/
 backend/__pycache__/

@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -176,7 +176,7 @@ def extract_page_metadata(url: str, html: str) -> dict[str, str]:
         "url": url,
         "title": title or url,
         "description": description,
-        "crawled_at": datetime.now(UTC).isoformat(),
+        "crawled_at": datetime.now(timezone.utc).isoformat(),
     }
 
 
