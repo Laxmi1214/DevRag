@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     CHROMA_COLLECTION_NAME: str = "devrag_chunks"
     VECTOR_QUERY_LIMIT: int = 5
     GROQ_API_KEY: str | None = None
-    GROQ_MODEL_NAME: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL_NAME: str = "openai/gpt-oss-120b"
     GROQ_TEMPERATURE: float = 0.2
     OCR_LANGUAGES: list[str] = ["en"]
     CRAWL_TIMEOUT_SECONDS: float = 15.0

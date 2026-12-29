@@ -1,35 +1,91 @@
+import logging
+import time
 from typing import Any
 
 import httpx
 from fastapi import HTTPException, status
 
 from app.config.settings import settings
+from app.services.analytics_service import record_query_event
 from app.services.retrieval_service import retrieve_relevant_chunks
 
+logger = logging.getLogger(__name__)
 GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
-def generate_grounded_answer(question: str, limit: int | None = None) -> dict[str, Any]:
-    retrieval_result = retrieve_relevant_chunks(question, limit)
+def generate_grounded_answer(
+    question: str,
+    limit: int | None = None,
+    search_mode: str = "hybrid",
+    upload_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    total_start = time.perf_counter()
+    retrieval_start = time.perf_counter()
+    retrieval_result = retrieve_relevant_chunks(
+        question,
+        limit=limit,
+        search_mode=search_mode,
+        upload_ids=upload_ids,
+    )
+    retrieval_latency_ms = round((time.perf_counter() - retrieval_start) * 1000.0, 1)
     chunks = retrieval_result["chunks"]
+    active_source = retrieval_result.get("active_source")
 
     if not chunks:
+        total_latency_ms = round((time.perf_counter() - total_start) * 1000.0, 1)
+        safely_record_query(
+            question=retrieval_result["question"],
+            search_mode=retrieval_result["search_mode"],
+            scope=retrieval_result["scope"],
+            chunks=[],
+            retrieval_latency_ms=retrieval_latency_ms,
+            llm_latency_ms=0.0,
+            total_latency_ms=total_latency_ms,
+            vector_candidates=retrieval_result["vector_candidates"],
+            bm25_candidates=retrieval_result["bm25_candidates"],
+            active_source_name=(active_source or {}).get("source_name"),
+        )
         return {
             "status": "success",
-            "question": question,
+            "question": retrieval_result["question"],
             "answer": "I could not find relevant context in the indexed documentation.",
             "retrieved_sources": [],
             "source_citations": [],
-            "active_source": retrieval_result.get("active_source"),
+            "search_mode": retrieval_result["search_mode"],
+            "scope": retrieval_result["scope"],
+            "upload_ids": retrieval_result["upload_ids"],
+            "corpus_chunks": retrieval_result["corpus_chunks"],
+            "vector_candidates": retrieval_result["vector_candidates"],
+            "bm25_candidates": retrieval_result["bm25_candidates"],
+            "retrieval_latency_ms": retrieval_latency_ms,
+            "llm_latency_ms": 0.0,
+            "total_latency_ms": total_latency_ms,
+            "active_source": active_source,
             "metadata_filter": retrieval_result.get("metadata_filter"),
             "collection": retrieval_result["collection"],
             "embedding_model": retrieval_result["embedding_model"],
             "generation_model": settings.GROQ_MODEL_NAME,
         }
 
-    prompt = build_rag_prompt(question=question, chunks=chunks)
+    prompt = build_rag_prompt(question=retrieval_result["question"], chunks=chunks)
+    llm_start = time.perf_counter()
     answer = call_groq(prompt)
+    llm_latency_ms = round((time.perf_counter() - llm_start) * 1000.0, 1)
+    total_latency_ms = round((time.perf_counter() - total_start) * 1000.0, 1)
     citations = build_source_citations(chunks)
+
+    safely_record_query(
+        question=retrieval_result["question"],
+        search_mode=retrieval_result["search_mode"],
+        scope=retrieval_result["scope"],
+        chunks=chunks,
+        retrieval_latency_ms=retrieval_latency_ms,
+        llm_latency_ms=llm_latency_ms,
+        total_latency_ms=total_latency_ms,
+        vector_candidates=retrieval_result["vector_candidates"],
+        bm25_candidates=retrieval_result["bm25_candidates"],
+        active_source_name=(active_source or {}).get("source_name"),
+    )
 
     return {
         "status": "success",
@@ -37,12 +93,28 @@ def generate_grounded_answer(question: str, limit: int | None = None) -> dict[st
         "answer": answer,
         "retrieved_sources": chunks,
         "source_citations": citations,
+        "search_mode": retrieval_result["search_mode"],
+        "scope": retrieval_result["scope"],
+        "upload_ids": retrieval_result["upload_ids"],
+        "corpus_chunks": retrieval_result["corpus_chunks"],
+        "vector_candidates": retrieval_result["vector_candidates"],
+        "bm25_candidates": retrieval_result["bm25_candidates"],
+        "retrieval_latency_ms": retrieval_latency_ms,
+        "llm_latency_ms": llm_latency_ms,
+        "total_latency_ms": total_latency_ms,
         "collection": retrieval_result["collection"],
         "embedding_model": retrieval_result["embedding_model"],
         "generation_model": settings.GROQ_MODEL_NAME,
-        "active_source": retrieval_result.get("active_source"),
+        "active_source": active_source,
         "metadata_filter": retrieval_result.get("metadata_filter"),
     }
+
+
+def safely_record_query(**kwargs: Any) -> None:
+    try:
+        record_query_event(**kwargs)
+    except Exception:
+        logger.debug("Failed to record query analytics event.", exc_info=True)
 
 
 def build_rag_prompt(question: str, chunks: list[dict[str, Any]]) -> str:
@@ -51,11 +123,16 @@ def build_rag_prompt(question: str, chunks: list[dict[str, Any]]) -> str:
     for index, chunk in enumerate(chunks, start=1):
         metadata = chunk.get("metadata", {})
         source_label = format_source_label(index, metadata)
+        score_line = f"Similarity score: {chunk.get('similarity_score')}"
+        if chunk.get("bm25_score") is not None:
+            score_line += f" | BM25 score: {chunk.get('bm25_score')}"
+        if chunk.get("rrf_score") is not None:
+            score_line += f" | RRF score: {chunk.get('rrf_score')}"
         context_blocks.append(
             "\n".join(
                 [
                     f"[Source {index}] {source_label}",
-                    f"Similarity score: {chunk.get('similarity_score')}",
+                    score_line,
                     "Content:",
                     chunk.get("text", ""),
                 ]
@@ -147,6 +224,11 @@ def build_source_citations(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]
                 "url": metadata.get("url"),
                 "chunk_filename": metadata.get("chunk_filename"),
                 "similarity_score": chunk.get("similarity_score"),
+                "bm25_score": chunk.get("bm25_score"),
+                "rrf_score": chunk.get("rrf_score"),
+                "vector_rank": chunk.get("vector_rank"),
+                "bm25_rank": chunk.get("bm25_rank"),
+                "matched_by": chunk.get("matched_by", []),
             }
         )
 
@@ -173,11 +255,32 @@ def format_source_label(index: int, metadata: dict[str, Any]) -> str:
 
 def build_groq_error_message(exc: httpx.HTTPStatusError) -> str:
     status_code = exc.response.status_code
+    api_message = extract_groq_error_detail(exc.response)
 
     if status_code == 429:
-        return "Groq API rate limit or quota exceeded. Check your Groq Console usage and limits."
+        base = "Groq API rate limit or quota exceeded. Check your Groq Console usage and limits."
+        return f"{base} ({api_message})" if api_message else base
 
     if status_code in (401, 403):
-        return "Groq API authentication failed. Check that GROQ_API_KEY is valid."
+        base = "Groq API authentication failed. Check that GROQ_API_KEY is valid."
+        return f"{base} ({api_message})" if api_message else base
+
+    if api_message:
+        return f"Groq API request failed ({status_code}): {api_message}"
 
     return f"Groq API request failed with status {status_code}."
+
+
+def extract_groq_error_detail(response: httpx.Response) -> str | None:
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+
+    error = payload.get("error")
+    if isinstance(error, dict):
+        message = error.get("message")
+        if isinstance(message, str) and message.strip():
+            return message.strip()
+
+    return None

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "4f8d86824b65",
+    "timestamp": "2026-12-29T09:27:11.635426+00:00",
+    "question": "What is npm CLI documentation?",
+    "search_mode": "hybrid",
+    "scope": "all",
+    "found_answer": true,
+    "retrieved_count": 3,
+    "vector_candidates": 9,
+    "bm25_candidates": 4,
+    "hybrid_both_hits": 3,
+    "top_similarity": 0.7027,
+    "avg_similarity": 0.7027,
+    "retrieval_latency_ms": 4452.5,
+    "llm_latency_ms": 674.9,
+    "total_latency_ms": 5127.5,
+    "sources_used": [
+      "npm Docs"
+    ],
+    "active_source_name": "Lakshmi_Priya_Resume.pdf"
+  }
+]

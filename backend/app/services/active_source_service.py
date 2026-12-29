@@ -46,5 +46,10 @@ def build_active_source_filter() -> dict[str, str] | None:
     return {"upload_id": active_source["upload_id"]}
 
 
+def clear_active_source() -> None:
+    state_path = get_active_source_state_path()
+    state_path.unlink(missing_ok=True)
+
+
 def get_active_source_state_path() -> Path:
     return resolve_backend_path(ACTIVE_SOURCE_STATE_FILE)

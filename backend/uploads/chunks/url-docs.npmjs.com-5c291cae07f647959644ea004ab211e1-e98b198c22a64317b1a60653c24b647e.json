@@ -1,0 +1,34 @@
+{
+  "source_type": "url",
+  "source_id": "docs.npmjs.com-5c291cae07f647959644ea004ab211e1.json",
+  "source_name": "npm Docs",
+  "upload_id": "20d723d9a7724248bda893d72d3270af",
+  "metadata": {
+    "url": "https://docs.npmjs.com/",
+    "title": "npm Docs",
+    "stored_filename": "docs.npmjs.com-5c291cae07f647959644ea004ab211e1.json",
+    "source_name": "npm Docs",
+    "upload_id": "20d723d9a7724248bda893d72d3270af"
+  },
+  "chunk_count": 1,
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "created_at": "2026-12-29T08:08:25.471559+00:00",
+  "chunks": [
+    {
+      "id": "url-bf69840ab4d340cbb50fe5ad6d28ef12",
+      "chunk_index": 0,
+      "text": "npm Docs\nDocumentation for the npm registry, website, and command-line interface\nAbout npm\nGetting started\nPackages and modules\nIntegrations\nOrganizations\nPolicies\nThreats and mitigations\nnpm CLI",
+      "character_count": 195,
+      "metadata": {
+        "url": "https://docs.npmjs.com/",
+        "title": "npm Docs",
+        "stored_filename": "docs.npmjs.com-5c291cae07f647959644ea004ab211e1.json",
+        "source_name": "npm Docs",
+        "upload_id": "20d723d9a7724248bda893d72d3270af",
+        "source_type": "url",
+        "source_id": "docs.npmjs.com-5c291cae07f647959644ea004ab211e1.json"
+      }
+    }
+  ]
+}

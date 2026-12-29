@@ -117,6 +117,47 @@ def reset_vector_collection() -> dict[str, Any]:
     }
 
 
+def delete_vectors_by_upload_id(upload_id: str) -> int:
+    collection = get_collection()
+    existing = collection.get(where={"upload_id": upload_id})
+    existing_ids = existing.get("ids", [])
+
+    if existing_ids:
+        collection.delete(ids=existing_ids)
+
+    return len(existing_ids)
+
+
+def get_indexed_documents(where: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    collection = get_collection()
+    results = collection.get(where=where, include=["documents", "metadatas"])
+    ids = results.get("ids") or []
+    documents = results.get("documents") or []
+    metadatas = results.get("metadatas") or []
+
+    return [
+        {
+            "id": chunk_id,
+            "text": documents[index] or "",
+            "metadata": metadatas[index] or {},
+        }
+        for index, chunk_id in enumerate(ids)
+    ]
+
+
+def get_indexed_counts_by_upload_id() -> dict[str, int]:
+    collection = get_collection()
+    results = collection.get(include=["metadatas"])
+    counts: dict[str, int] = {}
+
+    for metadata in results.get("metadatas") or []:
+        upload_id = (metadata or {}).get("upload_id")
+        if upload_id:
+            counts[upload_id] = counts.get(upload_id, 0) + 1
+
+    return counts
+
+
 def query_vectors(
     query: str,
     limit: int | None = None,

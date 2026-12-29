@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api';
+import { API_BASE_URL, notifySourcesChanged } from '../api.js';
 
 const uploadSections = {
   pdf: {
@@ -92,6 +91,7 @@ export default function UploadBox() {
       }
 
       updateUpload(type, { result: data });
+      notifySourcesChanged();
     } catch (uploadError) {
       updateUpload(type, { error: uploadError.message });
     } finally {
@@ -136,6 +136,7 @@ export default function UploadBox() {
       }
 
       setUrlUpload((current) => ({ ...current, result: data }));
+      notifySourcesChanged();
     } catch (submitError) {
       setUrlUpload((current) => ({ ...current, error: submitError.message }));
     } finally {
@@ -167,18 +168,21 @@ export default function UploadBox() {
 function UrlPanel({ state, onChange, onSubmit }) {
   return (
     <div className="space-y-4">
-      <form onSubmit={onSubmit} className="rounded-lg border border-slate-200 bg-white p-6">
-        <div className="max-w-3xl">
-          <h1 className="text-2xl font-semibold tracking-tight">Connect Technical Documentation</h1>
+      <form
+        onSubmit={onSubmit}
+        className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center transition"
+      >
+        <div className="mx-auto max-w-lg">
+          <h1 className="text-2xl font-semibold tracking-tight">Connect documentation URL</h1>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Crawl and index technical documentation websites to enable grounded AI retrieval and semantic search.
+            Paste a documentation website URL to crawl and index its content.
           </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <input
               type="url"
               value={state.url}
-              placeholder="Paste documentation URL (eg: https://docs.example.com/)"
-              className="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-blue-100"
+              placeholder="https://docs.example.com/"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-blue-100"
               disabled={state.isSubmitting}
               onChange={(event) =>
                 onChange((current) => ({
@@ -191,7 +195,7 @@ function UrlPanel({ state, onChange, onSubmit }) {
             <button
               type="submit"
               disabled={state.isSubmitting}
-              className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               {state.isSubmitting ? 'Crawling...' : 'Ingest URL'}
             </button>
@@ -223,14 +227,14 @@ function UploadPanel({ type, state, onDrop, onUpload, onUpdate }) {
         onDragLeave={() => onUpdate(type, { isDragging: false })}
         onDrop={(event) => onDrop(type, event)}
         className={[
-          'rounded-lg border border-dashed bg-white p-8 text-center transition',
+          'rounded-xl border border-dashed bg-white p-8 text-center transition',
           state.isDragging ? 'border-brand bg-blue-50' : 'border-slate-300',
         ].join(' ')}
       >
         <div className="mx-auto max-w-lg">
           <h1 className="text-2xl font-semibold tracking-tight">{config.title}</h1>
           <p className="mt-3 text-sm leading-6 text-slate-600">{config.description}</p>
-          <label className="mt-6 inline-flex cursor-pointer rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+          <label className="mt-6 inline-flex cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">
             {state.isUploading ? config.loadingLabel : config.buttonLabel}
             <input
               type="file"

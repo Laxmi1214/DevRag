@@ -1,0 +1,93 @@
+{
+  "source_type": "pdf",
+  "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+  "source_name": "Lakshmi_Priya_Resume.pdf",
+  "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+  "metadata": {
+    "filename": "Lakshmi_Priya_Resume.pdf",
+    "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+    "source_name": "Lakshmi_Priya_Resume.pdf",
+    "upload_id": "e9b9798ab99444f3b48b6f63a994c966"
+  },
+  "chunk_count": 5,
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "created_at": "2026-12-29T08:22:21.792686+00:00",
+  "chunks": [
+    {
+      "id": "pdf-23bf7a7f5dc64897ac1c1a4f84d32354",
+      "chunk_index": 0,
+      "text": "LAKSHMI PRIYA A \nArtificial Intelligence Engineer \narasupriya044@gmail.com  |  +91 94884 16566  |  github.com/Laxmi1214  |  linkedin.com/in/lakshmi-priya1214 \nPROFESSIONAL SUMMARY \nComputer Science graduate (B.E., 2026) with hands-on experience building Generative AI and LLM applications in Python - RAG pipelines, MCP-\nbased and LangGraph AI agents, and prompt-engineered chatbots. Skilled in LangChain, vector databases (ChromaDB), REST APIs, NumPy, \nPandas and TensorFlow, with an Oracle Cloud Infrastructure 2025 AI Foundations certification. Seeking an entry-level AI role to build real-time \nAI solutions. \nTECHNICAL SKILLS \nProgramming: Python (primary), JavaScript \nGenerative AI & LLMs: Large Language Models (Gemini, Groq Llama 3.3, GPT-4o Mini, Claude), Prompt Engineering, RAG (Retrieval-\nAugmented Generation), Vector Embeddings, AI Agents, Model Context Protocol (MCP / FastMCP), LLM Finetuning (LoRA, QLoRA) \nAI Frameworks: LangChain, LangGraph, Automation Anywhere AI Agent, OCR",
+      "character_count": 995,
+      "metadata": {
+        "filename": "Lakshmi_Priya_Resume.pdf",
+        "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+        "source_name": "Lakshmi_Priya_Resume.pdf",
+        "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf"
+      }
+    },
+    {
+      "id": "pdf-ff59ba3c5913402f8d4ea67747cc4624",
+      "chunk_index": 1,
+      "text": "AI Frameworks: LangChain, LangGraph, Automation Anywhere AI Agent, OCR \nML & Data: Machine Learning Fundamentals, NumPy, Pandas, TensorFlow \nAPIs & Databases: REST APIs, Gemini API, Groq API, OpenWeather API, MySQL, ChromaDB (Vector DB) \nTools: Git, GitHub, Postman, VS Code \nAI PROJECTS \nDEVRAG  |  AI-Powered Documentation Retrieval & Developer Assistant \nPython \u00b7 LangChain \u00b7 ChromaDB \u00b7 Gemini API \u00b7 RAG \n\u2022 \nBuilt an end-to-end Retrieval-Augmented Generation (RAG) system using LangChain and ChromaDB vector embeddings for context-aware \nsemantic Q&A across 3+ source types: PDFs, OCR-extracted images and web URLs. \n\u2022 \nEngineered source-aware retrieval with per-document metadata filtering to reduce cross-document hallucinations, generating answers with \nthe Gemini API through sub-second semantic retrieval. \nAI KNOWLEDGE BASE CHATBOT  |  Automation Anywhere AI Agent \nRAG \u00b7 GPT-4o Mini \u00b7 Prompt Engineering \n\u2022",
+      "character_count": 916,
+      "metadata": {
+        "filename": "Lakshmi_Priya_Resume.pdf",
+        "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+        "source_name": "Lakshmi_Priya_Resume.pdf",
+        "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf"
+      }
+    },
+    {
+      "id": "pdf-fe8f6b193abb4c0ba50eab657bf9f82d",
+      "chunk_index": 2,
+      "text": "AI KNOWLEDGE BASE CHATBOT  |  Automation Anywhere AI Agent \nRAG \u00b7 GPT-4o Mini \u00b7 Prompt Engineering \n\u2022 \nBuilt an AI chatbot on Automation Anywhere AI Agent with a knowledge base of uploaded documents, enabling document-aware question \nanswering using RAG and GPT-4o Mini. \n\u2022 \nDesigned prompts for context-aware responses with source citations, and tested accuracy using domain-specific queries and document \nretrieval checks. \nAI RECRUITMENT SCREENING WORKFLOW  |  LangGraph AI Agent \nPython \u00b7 LangGraph \u00b7 LangChain \u00b7 Groq (Llama 3.3) \n\u2022 \nBuilt a stateful LangGraph workflow (StateGraph, nodes, edges, conditional routing) to automate candidate evaluation based on experience \nand skill match. \n\u2022 \nIntegrated Groq Llama 3.3 via LangChain for experience categorization and skill assessment; implemented decision-based routing to \nschedule HR interviews, escalate senior candidates to recruiters, or reject applications; visualized the graph with Mermaid.",
+      "character_count": 952,
+      "metadata": {
+        "filename": "Lakshmi_Priya_Resume.pdf",
+        "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+        "source_name": "Lakshmi_Priya_Resume.pdf",
+        "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf"
+      }
+    },
+    {
+      "id": "pdf-454fed6f26624db588fcbeebb57f2b21",
+      "chunk_index": 3,
+      "text": "schedule HR interviews, escalate senior candidates to recruiters, or reject applications; visualized the graph with Mermaid. \nWEATHERMIND AI  |  MCP-Powered Weather Intelligence Agent \nPython \u00b7 FastMCP \u00b7 Claude Desktop \u00b7 OpenWeather API \n\u2022 \nDeveloped an MCP-powered AI agent in Python with FastMCP where Claude calls structured tools over live OpenWeather APIs for real-\ntime weather analysis, AQI monitoring, forecasts and alerts. \n\u2022 \nImplemented async agent workflows so recommendations are generated from trusted external API data by LLM reasoning instead of \nhardcoded chatbot responses. \nINTERNSHIP EXPERIENCE \nArtificial Intelligence Intern  |  Infosys Springboard \nSep 2026 - Present \n\u2022 \nDeveloped an AI-powered Nutrition Intelligence System to assess nutritional risk and generate personalized diet recommendations based \non food nutrient profiles and patient health symptoms. \n\u2022",
+      "character_count": 887,
+      "metadata": {
+        "filename": "Lakshmi_Priya_Resume.pdf",
+        "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+        "source_name": "Lakshmi_Priya_Resume.pdf",
+        "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf"
+      }
+    },
+    {
+      "id": "pdf-5fa35315685744aea7cb71725e16eca3",
+      "chunk_index": 4,
+      "text": "on food nutrient profiles and patient health symptoms. \n\u2022 \nBuilt and evaluated machine learning classification model using Logistic Regression, achieving 98% and 99.5% test accuracy for food risk-\ntier classification and symptom-based deficiency categorization, respectively. \nMERN Stack Intern  |  EY Global Delivery Services - AICTE Edunet Foundation \nFeb 2025 - Mar 2025 \n\u2022 \nDeveloped a full-stack web application in an 8-week internship using MongoDB, Express.js, React.js and Node.js, integrating REST APIs \nand databases, with Git/GitHub version control. \nEDUCATION \nMangayarkarasi College of Engineering, B.E. Computer Science & Engineering (Anna University) \n2022 - 2026 \nCGPA: 8.3 / 10.0 \nCERTIFICATIONS \n\u2022 \nOracle Cloud Infrastructure 2025 Certified AI Foundations Associate - Oracle \n\u2022 \nPython Zero to Hero - HCL GUVI  |  MERN Stack Web Development \u2013 Udemy \n\u2022 \nIntroduction to Prompt Engineering - Simplilearn",
+      "character_count": 920,
+      "metadata": {
+        "filename": "Lakshmi_Priya_Resume.pdf",
+        "stored_filename": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf",
+        "source_name": "Lakshmi_Priya_Resume.pdf",
+        "upload_id": "e9b9798ab99444f3b48b6f63a994c966",
+        "page_number": 1,
+        "source_type": "pdf",
+        "source_id": "Lakshmi_Priya_Resume-4350f4fda64d420aa07bce585f8c5b20.pdf"
+      }
+    }
+  ]
+}
