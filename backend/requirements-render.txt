@@ -1,0 +1,13 @@
+# Lean requirements for Render Free (512 MB RAM) when using VECTOR_BACKEND=supabase
+# Excludes heavy PyTorch / sentence-transformers / EasyOCR / ChromaDB so builds finish in ~30s and RAM stays ~100 MB.
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+PyMuPDF==1.25.1
+httpx==0.28.1
+langchain-text-splitters>=0.3.9
+google-auth>=2.35.0
+requests>=2.31.0
+psycopg[binary]>=3.2.0
+langgraph>=0.2.0

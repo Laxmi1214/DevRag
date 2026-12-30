@@ -156,8 +156,8 @@ def get_ocr_reader():
         import easyocr
     except ImportError as exc:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="EasyOCR is not installed. Run pip install -r requirements.txt.",
+            status_code=status.HTTP_501_NOT_IMPLEMENTED,
+            detail="Image OCR is not enabled on this lightweight server. Please upload a PDF resume.",
         ) from exc
 
     return easyocr.Reader(settings.OCR_LANGUAGES)

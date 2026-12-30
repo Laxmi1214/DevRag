@@ -4,11 +4,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-import chromadb
 from fastapi import HTTPException, status
-from sentence_transformers import SentenceTransformer
 
 from app.config.settings import settings
+from app.services.embedding_service import embed_texts
 from app.services.storage_service import get_chroma_db_dir, get_chunk_upload_dir
 from app.services.supabase_store import (
     is_supabase_enabled,
@@ -329,19 +328,10 @@ def load_chunk_payload(chunk_file: Path) -> dict[str, Any]:
         ) from exc
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
-    model = get_embedding_model()
-    embeddings = model.encode(texts, normalize_embeddings=True)
-    return embeddings.tolist()
-
-
-@lru_cache(maxsize=1)
-def get_embedding_model() -> SentenceTransformer:
-    return SentenceTransformer(settings.EMBEDDING_MODEL_NAME)
-
-
 @lru_cache(maxsize=1)
 def get_chroma_client():
+    import chromadb
+
     db_dir = get_chroma_db_dir()
     db_dir.mkdir(parents=True, exist_ok=True)
     return chromadb.PersistentClient(path=str(db_dir))

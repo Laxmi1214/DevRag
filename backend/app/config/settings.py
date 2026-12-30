@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     CHUNK_SIZE: int = 1000
     CHUNK_OVERLAP: int = 150
     EMBEDDING_MODEL_NAME: str = "all-MiniLM-L6-v2"
+    EMBEDDING_BACKEND: str = "local"
+    HF_TOKEN: str | None = None
     CHROMA_DB_DIR: str = "C:/tmp/devrag-chroma"
     CHROMA_COLLECTION_NAME: str = "devrag_chunks"
     VECTOR_BACKEND: str = "chroma"
