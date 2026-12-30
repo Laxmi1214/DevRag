@@ -1,37 +1,49 @@
 from typing import Literal
 
-from pydantic import BaseModel, HttpUrl
-
-SearchMode = Literal["hybrid", "vector", "bm25"]
+from pydantic import BaseModel
 
 
-class UrlIngestionRequest(BaseModel):
-    url: HttpUrl
+class GoogleAuthRequest(BaseModel):
+    credential: str
 
 
-class VectorInsertRequest(BaseModel):
-    chunk_filename: str | None = None
-    reindex: bool = True
+class RubricCriterion(BaseModel):
+    name: str
+    category: Literal["must_have", "nice_to_have", "experience", "education", "domain"] = "must_have"
+    weight: float
+    description: str = ""
 
 
-class VectorQueryRequest(BaseModel):
-    query: str
-    limit: int | None = None
+class JobRubric(BaseModel):
+    summary: str = ""
+    min_years_experience: float = 0
+    must_have_skills: list[str] = []
+    nice_to_have_skills: list[str] = []
+    criteria: list[RubricCriterion] = []
 
 
-class SemanticRetrievalRequest(BaseModel):
-    question: str
-    limit: int | None = None
-    search_mode: SearchMode = "hybrid"
-    upload_ids: list[str] | None = None
+class RubricPreviewRequest(BaseModel):
+    title: str
+    jd_text: str
 
 
-class RagGenerationRequest(BaseModel):
-    question: str
-    limit: int | None = None
-    search_mode: SearchMode = "hybrid"
-    upload_ids: list[str] | None = None
+class JobCreateRequest(BaseModel):
+    title: str
+    jd_text: str
+    company: str | None = None
+    location: str | None = None
+    rubric: JobRubric | None = None
 
 
-class ActiveSourceRequest(BaseModel):
-    upload_id: str
+class JobUpdateRequest(BaseModel):
+    title: str | None = None
+    company: str | None = None
+    location: str | None = None
+    jd_text: str | None = None
+    status: Literal["open", "closed"] | None = None
+    rubric: JobRubric | None = None
+
+
+class CandidateReviewRequest(BaseModel):
+    decision: Literal["shortlist", "human_review", "reject"]
+    notes: str | None = None

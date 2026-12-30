@@ -7,7 +7,7 @@ ENV_FILE = BACKEND_DIR / ".env"
 
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "DevRag"
+    PROJECT_NAME: str = "HireLens AI"
     API_VERSION: str = "0.1.0"
     API_PREFIX: str = "/api"
     CORS_ORIGINS: list[str] = ["http://localhost:5173"]
@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL_NAME: str = "all-MiniLM-L6-v2"
     CHROMA_DB_DIR: str = "C:/tmp/devrag-chroma"
     CHROMA_COLLECTION_NAME: str = "devrag_chunks"
+    VECTOR_BACKEND: str = "chroma"
+    SUPABASE_DB_URL: str | None = None
+    EMBEDDING_DIMENSIONS: int = 384
     VECTOR_QUERY_LIMIT: int = 5
     GROQ_API_KEY: str | None = None
     GROQ_MODEL_NAME: str = "openai/gpt-oss-120b"
@@ -29,6 +32,13 @@ class Settings(BaseSettings):
     OCR_LANGUAGES: list[str] = ["en"]
     CRAWL_TIMEOUT_SECONDS: float = 15.0
     CRAWL_USER_AGENT: str = "DevRagBot/0.1"
+    GOOGLE_CLIENT_ID: str | None = None
+    JWT_SECRET: str | None = None
+    JWT_EXPIRE_HOURS: int = 168
+    MAX_PDF_UPLOAD_MB: int = 10
+    MAX_IMAGE_UPLOAD_MB: int = 5
+    RAG_RATE_LIMIT_PER_MIN: int = 20
+    UPLOAD_RATE_LIMIT_PER_MIN: int = 10
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,

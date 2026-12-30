@@ -15,7 +15,7 @@ IMAGE_CONTENT_TYPES = {"image/png", "image/jpeg", "image/jpg"}
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 
 
-async def process_image_upload(file: UploadFile) -> dict[str, object]:
+async def process_image_upload(file: UploadFile, user_id: str | None = None) -> dict[str, object]:
     validate_image_upload(file)
 
     upload_dir = get_image_upload_dir()
@@ -25,6 +25,7 @@ async def process_image_upload(file: UploadFile) -> dict[str, object]:
     safe_name = build_safe_image_filename(file.filename or "image.png")
     destination = upload_dir / safe_name
     source_name = file.filename or "image.png"
+    max_bytes = max(1, int(settings.MAX_IMAGE_UPLOAD_MB)) * 1024 * 1024
 
     try:
         content = await file.read()
@@ -32,6 +33,11 @@ async def process_image_upload(file: UploadFile) -> dict[str, object]:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Uploaded image is empty.",
+            )
+        if len(content) > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=f"Image is too large. Maximum allowed size is {settings.MAX_IMAGE_UPLOAD_MB} MB.",
             )
 
         destination.write_bytes(content)
@@ -52,9 +58,11 @@ async def process_image_upload(file: UploadFile) -> dict[str, object]:
                 "stored_filename": safe_name,
                 "source_name": source_name,
                 "upload_id": upload_id,
+                **({"user_id": user_id} if user_id else {}),
             },
+            user_id=user_id,
         )
-        insert_chunk_embeddings(chunk_filename=chunk_result["stored_filename"])
+        insert_chunk_embeddings(chunk_filename=chunk_result["stored_filename"], user_id=user_id)
         active_source = set_active_source(
             {
                 "upload_id": upload_id,
@@ -62,7 +70,8 @@ async def process_image_upload(file: UploadFile) -> dict[str, object]:
                 "source_name": source_name,
                 "filename": source_name,
                 "chunk_filename": chunk_result["stored_filename"],
-            }
+            },
+            user_id=user_id,
         )
     except HTTPException:
         destination.unlink(missing_ok=True)

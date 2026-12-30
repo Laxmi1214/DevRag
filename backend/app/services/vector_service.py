@@ -10,6 +10,11 @@ from sentence_transformers import SentenceTransformer
 
 from app.config.settings import settings
 from app.services.storage_service import get_chroma_db_dir, get_chunk_upload_dir
+from app.services.supabase_store import (
+    is_supabase_enabled,
+    pg_reset_user_vectors,
+    upsert_source_and_chunks,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -18,19 +23,59 @@ def insert_chunk_embeddings(
     *,
     chunk_filename: str | None = None,
     reindex: bool = True,
+    user_id: str | None = None,
 ) -> dict[str, Any]:
-    chunk_files = resolve_chunk_files(chunk_filename)
+    chunk_files = resolve_chunk_files(chunk_filename, user_id=user_id)
+
+    if is_supabase_enabled():
+        if not user_id:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authentication required for Supabase vector indexing.",
+            )
+        inserted_count = 0
+        indexed_files = []
+        for chunk_file in chunk_files:
+            payload = load_chunk_payload(chunk_file)
+            if payload.get("user_id") != user_id:
+                continue
+            chunks = payload.get("chunks", [])
+            if not chunks:
+                continue
+            embeddings = embed_texts([chunk["text"] for chunk in chunks])
+            inserted_count += upsert_source_and_chunks(
+                payload=payload,
+                chunk_filename=chunk_file.name,
+                embeddings=embeddings,
+                user_id=user_id,
+                reindex=reindex,
+            )
+            indexed_files.append(chunk_file.name)
+
+        return {
+            "status": "success",
+            "message": "Chunk embeddings inserted into Supabase pgvector.",
+            "backend": "supabase",
+            "collection": "devrag_chunks",
+            "embedding_model": settings.EMBEDDING_MODEL_NAME,
+            "inserted_count": inserted_count,
+            "indexed_files": indexed_files,
+        }
+
     collection = get_collection()
     inserted_count = 0
     indexed_files = []
 
     for chunk_file in chunk_files:
         payload = load_chunk_payload(chunk_file)
+        if user_id and payload.get("user_id") != user_id:
+            continue
         chunks = payload.get("chunks", [])
 
         if not chunks:
             continue
 
+        effective_user_id = user_id or payload.get("user_id")
         ids = [chunk["id"] for chunk in chunks]
         texts = [chunk["text"] for chunk in chunks]
         metadatas = [
@@ -43,6 +88,7 @@ def insert_chunk_embeddings(
                     "source_id": payload.get("source_id"),
                     "source_name": payload.get("source_name"),
                     "upload_id": payload.get("upload_id"),
+                    "user_id": effective_user_id,
                 }
             )
             for chunk in chunks
@@ -75,12 +121,14 @@ def insert_chunk_embeddings(
     }
 
 
-def list_available_chunk_files() -> dict[str, Any]:
+def list_available_chunk_files(user_id: str | None = None) -> dict[str, Any]:
     chunk_dir = get_chunk_upload_dir()
     files = []
 
     for path in sorted(chunk_dir.glob("*.json"), key=lambda item: item.stat().st_mtime, reverse=True):
         payload = load_chunk_payload(path)
+        if user_id and payload.get("user_id") != user_id:
+            continue
         files.append(
             {
                 "filename": path.name,
@@ -88,6 +136,7 @@ def list_available_chunk_files() -> dict[str, Any]:
                 "source_id": payload.get("source_id"),
                 "source_name": payload.get("source_name"),
                 "upload_id": payload.get("upload_id"),
+                "user_id": payload.get("user_id"),
                 "chunk_count": payload.get("chunk_count", 0),
                 "created_at": payload.get("created_at"),
                 "metadata": payload.get("metadata", {}),
@@ -100,7 +149,23 @@ def list_available_chunk_files() -> dict[str, Any]:
     }
 
 
-def reset_vector_collection() -> dict[str, Any]:
+def reset_vector_collection(user_id: str | None = None) -> dict[str, Any]:
+    if is_supabase_enabled() and user_id:
+        return pg_reset_user_vectors(user_id)
+
+    if user_id:
+        collection = get_collection()
+        existing = collection.get(where={"user_id": user_id})
+        existing_ids = existing.get("ids", [])
+        if existing_ids:
+            collection.delete(ids=existing_ids)
+        return {
+            "status": "success",
+            "message": "Your vectors were reset successfully.",
+            "collection": settings.CHROMA_COLLECTION_NAME,
+            "deleted_count": len(existing_ids),
+        }
+
     client = get_chroma_client()
 
     try:
@@ -117,9 +182,14 @@ def reset_vector_collection() -> dict[str, Any]:
     }
 
 
-def delete_vectors_by_upload_id(upload_id: str) -> int:
+def delete_vectors_by_upload_id(upload_id: str, user_id: str | None = None) -> int:
     collection = get_collection()
-    existing = collection.get(where={"upload_id": upload_id})
+    where_filter: dict[str, Any] = (
+        {"$and": [{"user_id": user_id}, {"upload_id": upload_id}]}
+        if user_id
+        else {"upload_id": upload_id}
+    )
+    existing = collection.get(where=where_filter)
     existing_ids = existing.get("ids", [])
 
     if existing_ids:
@@ -145,9 +215,10 @@ def get_indexed_documents(where: dict[str, Any] | None = None) -> list[dict[str,
     ]
 
 
-def get_indexed_counts_by_upload_id() -> dict[str, int]:
+def get_indexed_counts_by_upload_id(user_id: str | None = None) -> dict[str, int]:
     collection = get_collection()
-    results = collection.get(include=["metadatas"])
+    where_filter = {"user_id": user_id} if user_id else None
+    results = collection.get(where=where_filter, include=["metadatas"])
     counts: dict[str, int] = {}
 
     for metadata in results.get("metadatas") or []:
@@ -215,7 +286,7 @@ def query_vectors(
     }
 
 
-def resolve_chunk_files(chunk_filename: str | None) -> list[Path]:
+def resolve_chunk_files(chunk_filename: str | None, user_id: str | None = None) -> list[Path]:
     chunk_dir = get_chunk_upload_dir()
 
     if chunk_filename:
@@ -225,9 +296,20 @@ def resolve_chunk_files(chunk_filename: str | None) -> list[Path]:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Chunk file was not found.",
             )
+        if user_id:
+            payload = load_chunk_payload(chunk_path)
+            if payload.get("user_id") != user_id:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="Chunk file was not found.",
+                )
         return [chunk_path]
 
     chunk_files = sorted(path for path in chunk_dir.glob("*.json") if path.is_file())
+    if user_id:
+        chunk_files = [
+            path for path in chunk_files if load_chunk_payload(path).get("user_id") == user_id
+        ]
     if not chunk_files:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

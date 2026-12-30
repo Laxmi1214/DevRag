@@ -19,6 +19,7 @@ def chunk_text_sources(
     source_name: str,
     documents: list[dict[str, Any]],
     base_metadata: dict[str, Any],
+    user_id: str | None = None,
 ) -> dict[str, Any]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=settings.CHUNK_SIZE,
@@ -40,6 +41,7 @@ def chunk_text_sources(
             "source_id": source_id,
             "source_name": source_name,
             "upload_id": upload_id,
+            **({"user_id": user_id} if user_id else {}),
         }
 
         for chunk_text in splitter.split_text(text):
@@ -61,6 +63,7 @@ def chunk_text_sources(
         source_name,
         chunks,
         base_metadata,
+        user_id=user_id,
     )
 
     return {
@@ -78,6 +81,7 @@ def store_chunks(
     source_name: str,
     chunks: list[dict[str, Any]],
     base_metadata: dict[str, Any],
+    user_id: str | None = None,
 ) -> str:
     upload_dir = get_chunk_upload_dir()
     upload_dir.mkdir(parents=True, exist_ok=True)
@@ -89,6 +93,7 @@ def store_chunks(
         "source_id": source_id,
         "source_name": source_name,
         "upload_id": upload_id,
+        **({"user_id": user_id} if user_id else {}),
         "metadata": base_metadata,
         "chunk_count": len(chunks),
         "chunk_size": settings.CHUNK_SIZE,

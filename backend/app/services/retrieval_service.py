@@ -6,7 +6,12 @@ from fastapi import HTTPException, status
 from app.config.settings import settings
 from app.services.active_source_service import get_active_source
 from app.services.hybrid_search_service import fuse_results_rrf, rank_chunks_bm25
-from app.services.vector_service import get_indexed_documents, query_vectors
+from app.services.supabase_store import (
+    is_supabase_enabled,
+    pg_get_indexed_documents,
+    pg_query_vectors,
+)
+from app.services.vector_service import embed_texts, get_indexed_documents, query_vectors
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +23,7 @@ def retrieve_relevant_chunks(
     limit: int | None = None,
     search_mode: str = "hybrid",
     upload_ids: list[str] | None = None,
+    user_id: str | None = None,
 ) -> dict[str, Any]:
     cleaned_question = question.strip()
     if not cleaned_question:
@@ -34,15 +40,23 @@ def retrieve_relevant_chunks(
         )
 
     final_limit = limit or settings.VECTOR_QUERY_LIMIT
-    active_source = get_active_source()
-    where_filter, resolved_upload_ids, scope_label = resolve_source_filter(upload_ids, active_source)
+    active_source = get_active_source(user_id)
+    where_filter, resolved_upload_ids, scope_label = resolve_source_filter(
+        upload_ids, active_source, user_id=user_id
+    )
 
-    corpus_docs = get_indexed_documents(where=where_filter)
+    use_supabase = is_supabase_enabled() and bool(user_id)
+    if use_supabase:
+        scoped_ids = resolved_upload_ids if resolved_upload_ids else None
+        corpus_docs = pg_get_indexed_documents(user_id=user_id, upload_ids=scoped_ids)
+    else:
+        corpus_docs = get_indexed_documents(where=where_filter)
     corpus_size = len(corpus_docs)
     candidate_limit = min(max(final_limit * 4, 20), corpus_size) if corpus_size else 0
 
     logger.debug(
-        "Retrieval mode=%s scope=%s filter=%s corpus_size=%s",
+        "Retrieval backend=%s mode=%s scope=%s filter=%s corpus_size=%s",
+        "supabase" if use_supabase else "chroma",
         normalized_mode,
         scope_label,
         where_filter,
@@ -54,12 +68,22 @@ def retrieve_relevant_chunks(
 
     if corpus_size > 0:
         if normalized_mode in {"hybrid", "vector"}:
-            vector_results = query_vectors(
-                cleaned_question,
-                limit=candidate_limit if normalized_mode == "hybrid" else min(final_limit, corpus_size),
-                where=where_filter,
-            )
-            vector_matches = vector_results["matches"]
+            target_limit = candidate_limit if normalized_mode == "hybrid" else min(final_limit, corpus_size)
+            if use_supabase:
+                query_embedding = embed_texts([cleaned_question])[0]
+                vector_matches = pg_query_vectors(
+                    query_embedding=query_embedding,
+                    user_id=user_id,
+                    limit=target_limit,
+                    upload_ids=resolved_upload_ids if resolved_upload_ids else None,
+                )
+            else:
+                vector_results = query_vectors(
+                    cleaned_question,
+                    limit=target_limit,
+                    where=where_filter,
+                )
+                vector_matches = vector_results["matches"]
 
         if normalized_mode in {"hybrid", "bm25"}:
             bm25_matches = rank_chunks_bm25(
@@ -102,6 +126,7 @@ def retrieve_relevant_chunks(
 
     return {
         "status": "success",
+        "backend": "supabase" if use_supabase else "chroma",
         "question": cleaned_question,
         "collection": settings.CHROMA_COLLECTION_NAME,
         "embedding_model": settings.EMBEDDING_MODEL_NAME,
@@ -120,21 +145,28 @@ def retrieve_relevant_chunks(
 def resolve_source_filter(
     upload_ids: list[str] | None,
     active_source: dict[str, Any] | None,
+    user_id: str | None = None,
 ) -> tuple[dict[str, Any] | None, list[str], str]:
-    """Build ChromaDB filter for active source, multiple selected sources, or all indexed sources."""
+    """Build ChromaDB filter scoped strictly to user_id when authenticated."""
     if upload_ids is None:
         if active_source and active_source.get("upload_id"):
             active_id = active_source["upload_id"]
-            return {"upload_id": active_id}, [active_id], "active"
-        return None, [], "all"
+            source_filter: dict[str, Any] = {"upload_id": active_id}
+            where = {"$and": [{"user_id": user_id}, source_filter]} if user_id else source_filter
+            return where, [active_id], "active"
+        return ({"user_id": user_id} if user_id else None), [], "all"
 
     cleaned_ids = [item.strip() for item in upload_ids if item and item.strip()]
     unique_ids = list(dict.fromkeys(cleaned_ids))
 
     if not unique_ids:
-        return None, [], "all"
+        return ({"user_id": user_id} if user_id else None), [], "all"
 
     if len(unique_ids) == 1:
-        return {"upload_id": unique_ids[0]}, unique_ids, "single"
+        source_filter = {"upload_id": unique_ids[0]}
+        where = {"$and": [{"user_id": user_id}, source_filter]} if user_id else source_filter
+        return where, unique_ids, "single"
 
-    return {"upload_id": {"$in": unique_ids}}, unique_ids, "multi"
+    source_filter = {"upload_id": {"$in": unique_ids}}
+    where = {"$and": [{"user_id": user_id}, source_filter]} if user_id else source_filter
+    return where, unique_ids, "multi"
